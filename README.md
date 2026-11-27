@@ -1,3 +1,5 @@
+<p align="center"><img src="mypos-banner.png" alt="MyPOS — Desktop Application" width="640"></p>
+
 # MyPOS — Downloads
 
 MyPOS is a point-of-sale for shops, marts and stores on Windows. It works **offline**: no internet or cloud account is needed to sell, take returns, manage stock, print receipts or close the day.
@@ -18,7 +20,7 @@ On the release page, under **Assets**, download **`MyPOS-Setup-x.y.z.exe`**. You
 | Screen | 1280 × 720 or larger |
 | Printers | Thermal receipt printers (58 mm or 80 mm) or any Windows printer — optional |
 | Scanner | Any USB barcode scanner that types like a keyboard — optional |
-| Internet | Only for updates, and to connect several counters through a MyPOS server |
+| Internet | Only for updates, and to connect counters through your Supabase project or a MyPOS server |
 
 ## 🛠️ Install
 
@@ -43,12 +45,24 @@ Press **Ctrl + /** on any screen to see the keyboard shortcuts.
 
 ## 🖥️ More counters
 
-Each counter is its own PC with MyPOS installed. To share products, stock and reports between counters and stores, they connect through a **MyPOS server**:
+Each counter is its own PC with MyPOS installed. To share products, stock and reports between counters and stores, they connect through **your own Supabase project** (free at supabase.com, one per business) or a **MyPOS server**.
+
+**With Supabase:**
+
+| Step | Where |
+|---|---|
+| Prepare the project | Create a project at supabase.com. In MyPOS, open Back office → **Settings → Cloud (Supabase)**, press **Copy setup SQL**, paste it into Supabase's **SQL Editor** and press **Run** |
+| Connect the first PC | Same tab: paste the **Project URL** and the **secret key** (Project Settings → API Keys), then **Test connection** → **Connect**. Connect your main PC first |
+| Add another counter | Install MyPOS, choose **Add this counter to an existing store** → **Supabase**, paste the same URL and key, pick the store and name the counter |
+
+Use the **secret** key, never the public anon key. It is stored encrypted on each PC.
+
+**With a MyPOS server:**
 
 | Step | Where |
 |---|---|
 | Connect the first PC | Back office → **Synchronisation** → Register, with the server address and enrollment code from your provider |
-| Add another counter | Install MyPOS, choose **Add this counter to an existing store**, and enter the server address and a join code |
+| Add another counter | Install MyPOS, choose **Add this counter to an existing store** → **MyPOS server**, and enter the server address and a join code |
 
 Every counter keeps selling when the internet or server is down, and catches up when it is back.
 
@@ -90,6 +104,7 @@ All data stays on this PC, in `%APPDATA%\MyPOS\`:
 
 | Version | Date | Notes |
 |---|---|---|
+| [2.0.1](https://github.com/saqlain-codecraf/MyPOS-Release/releases/tag/v2.0.1) | 27 Nov 2026 | Connect counters through your own Supabase project (Settings → Cloud), new MyPOS logo and app icon, Sync now also downloads |
 | [1.1.0](https://github.com/saqlain-codecraf/MyPOS-Release/releases/tag/v1.1.0) | 28 Oct 2026 | First public release: automatic updates, install report and provider messages (contact 0349 3437606) |
 
 ---
